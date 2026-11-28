@@ -1,0 +1,50 @@
+{
+  "profile": "nextjs-payload",
+  "type": "fullstack",
+  "classifiers": ["node", "nextjs", "payload-cms", "react", "typescript", "vps", "node-passenger"],
+  "infra": [
+    "kilo.jsonc",
+    "AGENTS.md",
+    "command/web-performance-audit",
+    "command/web-accessibility-audit",
+    "command/web-deploy",
+    "command/web-backup",
+    "command/web-monitor"
+  ],
+  "bootstrap": ["init-project", "audit-project", "bootstrap-project"],
+  "validation": [
+    { "scenario": "node-build", "check": "npm run build + tsc --noEmit" },
+    { "scenario": "a11y", "check": "label htmlFor binding + focus states + skip link + aria-live" },
+    { "scenario": "performance", "check": "LCP < 2.5s, CLS < 0.1, INP < 200ms (Lighthouse)" },
+    { "scenario": "deployment", "check": "Node Passenger or VPS/Docker deploy + health check" },
+    { "scenario": "persian-rtl", "check": "Vazirmatn font + dir=rtl + line-height >= 1.8 + Persian digits" }
+  ],
+  "frameworks": ["nextjs", "payload-cms", "react"],
+  "language": "typescript",
+  "skills": [
+    "web-requirements-research",
+    "web-architecture-selection",
+    "github-repository-integration",
+    "frontend-design-engineering",
+    "admin-panel-engineering",
+    "backend-engineering",
+    "database-design",
+    "custom-authentication-and-rbac",
+    "api-integration-engineering",
+    "web-seo-engineering",
+    "web-performance-engineering",
+    "web-accessibility-engineering",
+    "web-automated-testing",
+    "web-production-build",
+    "shared-hosting-deployment",
+    "node-passenger",
+    "vps-docker",
+    "hosting-integration-engineering",
+    "website-monitoring-backup-recovery",
+    "deployment-rollback-and-recovery",
+    "production-readiness-audit",
+    "persian-rtl-web-engineering"
+  ],
+  "status": "CONFIGURED",
+  "updated": "2026-11-26T04:22:00Z"
+}

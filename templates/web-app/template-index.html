@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{projectName}} — Global Kilo Bootstrap</title>
+<meta name="description" content="{{projectDescription}}" />
+<meta name="author" content="{{authorName}}" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+<link rel="icon" href="/favicon.ico" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="msapplication-TileColor" content="#ffffff" />
+<meta name="google" content="notranslate" />
+
+<!-- Critical CSS (inline, ≤ 10KB) -->
+<style>
+  html, body { overflow-x: visible; margin: 0; padding: 0; width: 100vw; box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; }
+  .container { max-width: 100%; width: 100%; padding: 16px; }
+  form { display: grid; gap: 8px; max-width: 480px; }
+  label { display: block; font-weight: 600; }
+  input[type="text"], input[type="email"], select { width: 100%; padding: 8px; box-sizing: border-box; }
+  button { margin-top: 8px; padding: 10px 16px; cursor: pointer; }
+  a { color: inherit; text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+
+<!-- Performance: preconnect + dns-prefetch for 3rd parties -->
+<link rel="preconnect" href="https://example-api.com" crossorigin />
+<link rel="dns-prefetch" href="https://cdn.example.com" />
+
+<!-- Font: optional preload for critical glyphs -->
+<link rel="preload" as="font" href="/fonts/noto-sans-v2.woff2" type="font/woff2" crossorigin />
+<link rel="preload" as="style" href="/css/critical.css" onload="this.rel='stylesheet'" />
+
+</head>
+<body>
+<main class="container">
+<h1>{{projectName}}</h1>
+<p>Bootstrapped with the Global Kilo Development Environment.</p>
+
+<!-- Skip link for keyboard navigation -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Content placeholder -->
+{{content}}
+
+<!-- Accessibility: aria-live region for dynamic updates -->
+<div aria-live="polite" aria-atomic="true" class="sr-only">Status updates appear here.</div>
+
+<footer class="container" style="margin-top: 32px; border-top: 1px solid #ddd; padding-top: 16px;">
+  <small>&copy; {{year}} {{companyName}}. All rights reserved.</small>
+  <nav>
+    <a href="/">Home</a> | <a href="/about">About</a> | <a href="/contact">Contact</a>
+  </nav>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  // Focus first focusable element after page load
+  const firstFocusable = document.querySelector('a[href], button, input, select, textarea');
+  if (firstFocusable) { firstFocusable.focus(); }
+});
+</script>
+</body>
+</html>

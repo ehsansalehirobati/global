@@ -1,0 +1,48 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "version": "1.0.0",
+  "profile": "{{PROFILE_NAME}}",
+  "mcp": {
+    "playwright": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@playwright/mcp@0.0.38",
+        "--port={{PORT}}",
+        "--extension"
+      ],
+      "enabled": true
+    },
+    "computer-use": {
+      "type": "local",
+      "command": [
+        "{{KILO_CONFIG_DIR}}/mcp-servers/Windows-Computer-Use-MCP-release/windows-computer-use-0.2.0-win-x64/ComputerUseMcp.exe"
+      ],
+      "enabled": true
+    },
+    "openkatana": {
+      "type": "local",
+      "command": [
+        "{{KILO_CONFIG_DIR}}/mcp-servers/OpenKatana/.venv/Scripts/python.exe",
+        "{{KILO_CONFIG_DIR}}/mcp-servers/OpenKatana/launch_mcp.py"
+      ],
+      "enabled": true
+    },
+    "inssist": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@inssist/mcp"
+      ],
+      "enabled": true
+    },
+    "hostinger": {
+      "type": "remote",
+      "url": "https://mcp.hostinger.com",
+      "oauth": {},
+      "enabled": true
+    }
+  }
+}

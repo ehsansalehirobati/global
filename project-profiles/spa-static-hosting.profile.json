@@ -1,0 +1,41 @@
+{
+  "profile": "spa-static-hosting",
+  "type": "frontend",
+  "classifiers": ["react", "vite", "typescript", "static-hosting", "netlify", "vercel", "github-pages"],
+  "infra": [
+    "kilo.jsonc",
+    "AGENTS.md",
+    "command/web-performance-audit",
+    "command/web-accessibility-audit",
+    "command/web-deploy",
+    "command/web-backup",
+    "command/web-monitor"
+  ],
+  "bootstrap": ["init-project", "audit-project", "bootstrap-project"],
+  "validation": [
+    { "scenario": "node-build", "check": "npm run build + tsc --noEmit" },
+    { "scenario": "a11y", "check": "label htmlFor binding + focus states + skip link + aria-live" },
+    { "scenario": "performance", "check": "LCP < 2.5s, CLS < 0.1, INP < 200ms (Lighthouse)" },
+    { "scenario": "deployment", "check": "static hosting deploy + SPA fallback + cache headers" },
+    { "scenario": "persian-rtl", "check": "Vazirmatn font + dir=rtl + line-height >= 1.8 + Persian digits" }
+  ],
+  "frameworks": ["react", "vite"],
+  "language": "typescript",
+  "skills": [
+    "web-requirements-research",
+    "web-architecture-selection",
+    "github-repository-integration",
+    "frontend-design-engineering",
+    "web-seo-engineering",
+    "web-performance-engineering",
+    "web-accessibility-engineering",
+    "web-automated-testing",
+    "web-production-build",
+    "static-hosting",
+    "website-monitoring-backup-recovery",
+    "production-readiness-audit",
+    "persian-rtl-web-engineering"
+  ],
+  "status": "CONFIGURED",
+  "updated": "2026-11-26T04:22:00Z"
+}

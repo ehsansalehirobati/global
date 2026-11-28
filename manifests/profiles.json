@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "description": "Global Kilo installation profiles. Each profile specifies tool groups, Kilo components to register, and configuration scope.",
+  "profiles": {
+    "core-agent": {
+      "description": "Core Kilo agent (skills, commands, config). Minimal installation for running the Kilo agent.",
+      "tools": ["git", "node", "npm", "winget", "brew"],
+      "kilo_components": ["skills", "commands", "rules", "mcp-servers"],
+      "configuration_scope": "minimal",
+      "prerequisites": [],
+      "estimated_install_time_minutes": 10
+    },
+    "web-development": {
+      "description": "Web development tools (Node, npm, Docker).",
+      "tools": ["git", "node", "npm", "docker"],
+      "kilo_components": ["skills", "commands", "rules", "mcp-servers"],
+      "configuration_scope": "standard",
+      "prerequisites": ["core-agent"],
+      "estimated_install_time_minutes": 30
+    },
+    "php-laravel": {
+      "description": "PHP stack (PHP, Composer, Laravel deps).",
+      "tools": ["git", "node", "npm", "php", "composer"],
+      "kilo_components": ["skills", "commands", "rules", "mcp-servers"],
+      "configuration_scope": "standard",
+      "prerequisites": ["core-agent"],
+      "estimated_install_time_minutes": 20
+    },
+    "browser-automation": {
+      "description": "BrowserSkill, Playwright, visual QA.",
+      "tools": ["git", "node", "npm", "bsk", "playwright", "python"],
+      "kilo_components": ["skills", "commands", "rules", "mcp-servers"],
+      "configuration_scope": "standard",
+      "prerequisites": ["core-agent"],
+      "estimated_install_time_minutes": 40,
+      "notes": "BrowserSkill CLI requires manual download. Playwright browsers installed via npx."
+    },
+    "cpanel-deployment": {
+      "description": "cPanel/SSH/SFTP deployment tooling.",
+      "tools": ["git", "php", "composer", "ssh", "sftp"],
+      "kilo_components": ["skills", "commands", "rules", "mcp-servers"],
+      "configuration_scope": "standard",
+      "prerequisites": ["core-agent"],
+      "estimated_install_time_minutes": 15
+    },
+    "full-environment": {
+      "description": "Everything above.",
+      "tools": ["git", "node", "npm", "python", "php", "composer", "docker", "bsk", "playwright", "ssh", "sftp", "winget", "brew"],
+      "kilo_components": ["skills", "commands", "rules", "mcp-servers"],
+      "configuration_scope": "full",
+      "prerequisites": ["core-agent", "web-development", "php-laravel", "browser-automation", "cpanel-deployment"],
+      "estimated_install_time_minutes": 90
+    }
+  }
+}

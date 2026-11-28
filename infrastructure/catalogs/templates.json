@@ -1,0 +1,13 @@
+{
+  "catalog": "templates",
+  "generated": "2026-11-26T04:22:00Z",
+  "source": "C:\\Users\\lenovop50\\Documents\\GitHub\\global\\templates",
+  "count": 5,
+  "templates": [
+    { "id": "template-index", "path": "templates/web-app/template-index.html", "type": "html", "profile": "web-app" },
+    { "id": "template-service", "path": "templates/api-backend/template-service.ts", "type": "typescript", "profile": "api-backend" },
+    { "id": "template-product-page", "path": "templates/ecommerce/template-product-page.html", "type": "html", "profile": "ecommerce" },
+    { "id": "web-htaccess", "path": "templates/web-htaccess.txt", "type": "htaccess", "profile": "universal-web" },
+    { "id": "web-vite-config", "path": "templates/web-vite-config.ts", "type": "typescript", "profile": "universal-web" }
+  ]
+}

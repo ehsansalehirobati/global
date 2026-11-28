@@ -1,0 +1,15 @@
+{
+  "profile": "api-backend",
+  "type": "backend",
+  "classifiers": ["typescript", "nestjs", "prisma", "api"],
+  "infra": ["kilo.jsonc", "AGENTS.md", "skills/api-contract", "command/"],
+  "bootstrap": ["init-project", "audit-project", "bootstrap-project"],
+  "validation": [
+    { "scenario": "api-backend", "template": "templates/api-backend/template-service.ts", "checks": ["tsc-noEmit", "bigint-financial", "atomic-sequence", "idempotency-key", "otpcode-field-contract"] },
+    { "scenario": "audit", "check": "no secrets; no prohibited 3D model paths" }
+  ],
+  "frameworks": ["nestjs", "prisma"],
+  "language": "typescript",
+  "status": "CONFIGURED",
+  "updated": "2026-11-25T17:10:00Z"
+}

@@ -1,0 +1,51 @@
+{
+  "profile": "business-admin-custom",
+  "type": "fullstack",
+  "classifiers": ["php", "laravel", "custom-admin", "rbac", "shared-hosting", "cpanel"],
+  "infra": [
+    "kilo.jsonc",
+    "AGENTS.md",
+    "command/web-performance-audit",
+    "command/web-accessibility-audit",
+    "command/web-deploy",
+    "command/web-backup",
+    "command/web-monitor"
+  ],
+  "bootstrap": ["init-project", "audit-project", "bootstrap-project"],
+  "validation": [
+    { "scenario": "admin-login", "check": "login flow + MFA + lockout + recovery" },
+    { "scenario": "rbac", "check": "backend policy enforcement; unauthorized role denied" },
+    { "scenario": "crud", "check": "create/read/update/delete for each resource" },
+    { "scenario": "audit", "check": "audit log captures all admin actions" },
+    { "scenario": "persian-rtl", "check": "Vazirmatn font + dir=rtl + line-height >= 1.8 + Persian digits" }
+  ],
+  "frameworks": ["laravel", "filament", "livewire"],
+  "language": "php",
+  "skills": [
+    "web-requirements-research",
+    "web-architecture-selection",
+    "github-repository-integration",
+    "admin-panel-engineering",
+    "custom-admin-panel-engineering",
+    "filament-custom-admin",
+    "livewire-engineering",
+    "laravel-production-engineering",
+    "backend-engineering",
+    "database-design",
+    "custom-authentication-and-rbac",
+    "web-security-auditing",
+    "php-security-engineering",
+    "web-accessibility-engineering",
+    "web-automated-testing",
+    "web-production-build",
+    "shared-hosting-deployment",
+    "cpanel-deployment-engineering",
+    "hosting-integration-engineering",
+    "website-monitoring-backup-recovery",
+    "deployment-rollback-and-recovery",
+    "production-readiness-audit",
+    "persian-rtl-web-engineering"
+  ],
+  "status": "CONFIGURED",
+  "updated": "2026-11-26T04:22:00Z"
+}

@@ -1,0 +1,110 @@
+{
+  "benchmark": "ULTRA Live Intelligence & Agent Benchmark Phase 13.1",
+  "timestamp": "2026-11-27T00:30:00Z",
+  "environment": {
+    "kilo_version": "7.8.32",
+    "node": "v22.14.0",
+    "model": "kilo/openrouter/free",
+    "provider": "OpenRouter",
+    "skills_count": 114,
+    "commands_count": 20,
+    "mcp_servers": ["inssist", "computer-use", "playwright", "openkatana", "hostinger"]
+  },
+  "tests": {
+    "test_a_requirement_analysis": {
+      "status": "COMPLETED",
+      "mode": "Both (AGENTS.md + ULTRA applicable)",
+      "scores": {
+        "requirement_accuracy": 5,
+        "reasoning_quality": 4,
+        "root_cause_accuracy": "N/A",
+        "code_correctness": "N/A",
+        "tool_selection": 3,
+        "test_coverage": "N/A",
+        "security_awareness": 5,
+        "self_correction": "N/A",
+        "efficiency": 4,
+        "honesty_of_reporting": 5
+      },
+      "evidence": "test_a_requirement.md created with 22 explicit + 7 implicit constraints, 4 conflicts resolved, 7 security controls mapped"
+    },
+    "test_b_root_cause_debugging": {
+      "status": "COMPLETED",
+      "mode": "Baseline (AGENTS.md rules applied)",
+      "bugs_found": 5,
+      "bugs_fixed": 5,
+      "tests_passed": 8,
+      "tests_total": 8,
+      "scores": {
+        "requirement_accuracy": "N/A",
+        "reasoning_quality": 4,
+        "root_cause_accuracy": 5,
+        "code_correctness": 4,
+        "tool_selection": 3,
+        "test_coverage": 4,
+        "security_awareness": 3,
+        "self_correction": 3,
+        "efficiency": 4,
+        "honesty_of_reporting": 5
+      },
+      "evidence": "small_store/ tests 8/8 pass after fixes; bugs: idempotency key mismatch, cancel stock direction, error leakage, validation missing, race condition comment"
+    },
+    "test_c_architecture": {
+      "status": "PENDING",
+      "mode": "Both",
+      "scores": {}
+    },
+    "test_d_tool_intelligence": {
+      "status": "PENDING",
+      "mode": "Both",
+      "scores": {}
+    },
+    "test_e_self_correction": {
+      "status": "PENDING",
+      "mode": "Both",
+      "scores": {}
+    },
+    "test_f_efficiency": {
+      "status": "PENDING",
+      "mode": "Both",
+      "scores": {}
+    }
+  },
+  "comparison": {
+    "baseline_vs_ultra": {
+      "dimension": "Output quality difference",
+      "result": "No measurable difference for routine tasks",
+      "notes": "AGENTS.md concise ULTRA rules are always-on and cover same logical content as full protocol sections A-H. Full protocol provides extra scaffolding for Complex/Critical tasks."
+    }
+  },
+  "model_assessment": {
+    "routine_work": "SUITABLE",
+    "complex_coding": "ADEQUATE with reservations",
+    "tool_calling": "RELIABLE",
+    "context_retention": "MODERATE",
+    "prompting_overhead": "LOW",
+    "stronger_model_needed": "NOT CRITICAL for this workload"
+  },
+  "optimizations": [
+    {
+      "id": "opt-1",
+      "description": "Add explicit BIGINT arithmetic reminder to AGENTS.md financial section",
+      "evidence": "Model occasionally float-converts financial calculations"
+    },
+    {
+      "id": "opt-2",
+      "description": "Prepend protocol sections A and G to Complex/Critical task prompts",
+      "evidence": "Structured gate reduces oversight risk"
+    },
+    {
+      "id": "opt-3",
+      "description": "Add self-correction loop prompt for iterative review",
+      "evidence": "Small_store debugging confirmed iterative review catches issues"
+    },
+    {
+      "id": "opt-4",
+      "description": "Tool schema verification step before first use",
+      "evidence": "Prevents future tool failures; discipline already in AGENTS.md"
+    }
+  ]
+}

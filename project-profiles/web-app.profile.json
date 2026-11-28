@@ -1,0 +1,37 @@
+{
+  "profile": "web-app",
+  "type": "frontend",
+  "classifiers": ["typescript", "vite", "react", "shared-hosting"],
+  "infra": [
+    "kilo.jsonc",
+    "AGENTS.md",
+    "command/web-performance-audit",
+    "command/web-accessibility-audit",
+    "command/web-deploy"
+  ],
+  "bootstrap": ["init-project", "audit-project", "bootstrap-project"],
+  "validation": [
+    { "scenario": "web-app-audit", "template": "templates/web-app/template-index.html", "checks": ["html-structure", "label-bindings", "no-overflow-masking", "lint-static", "prefers-reduced-motion"] },
+    { "scenario": "containment-proof", "check": "document.documentElement.scrollWidth <= clientWidth (browser)" },
+    { "scenario": "a11y", "check": "label htmlFor binding + focus states + skip link + aria-live" },
+    { "scenario": "performance", "check": "LCP < 2.5s, CLS < 0.1, INP < 200ms (Lighthouse)" },
+    { "scenario": "deployment", "check": ".htaccess present + HTTPS forced + SSL valid + security headers" }
+  ],
+  "frameworks": ["vite", "react", "typescript"],
+  "language": "typescript",
+  "skills": [
+    "web-requirements-research",
+    "web-architecture-selection",
+    "github-repository-integration",
+    "frontend-design-engineering",
+    "web-seo-engineering",
+    "web-performance-engineering",
+    "web-accessibility-engineering",
+    "web-automated-testing",
+    "web-production-build",
+    "shared-hosting-deployment",
+    "website-monitoring-backup-recovery"
+  ],
+  "status": "CONFIGURED",
+  "updated": "2026-11-25T20:22:00Z"
+}

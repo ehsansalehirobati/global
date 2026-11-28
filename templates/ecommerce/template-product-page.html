@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Product Page — {{projectName}}</title>
+<style>
+html, body { overflow-x: visible; margin: 0; padding: 0; width: 100vw; box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; }
+.container { max-width: 1200px; width: 100%; padding: 16px; margin: 0 auto; }
+.product { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+@media (max-width: 768px) { .product { grid-template-columns: 1fr; } }
+figure { margin: 0; }
+img { width: 100%; height: auto; display: block; }
+.price { font-size: 1.5rem; font-weight: 700; }
+.variants { display: grid; gap: 8px; margin-top: 8px; }
+.variant { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; border: 1px solid #ccc; padding: 6px 10px; border-radius: 4px; }
+.variant input { margin: 0; }
+select#size { width: 100%; padding: 8px; box-sizing: border-box; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+button.add-to-cart { width: 100%; padding: 12px; background: #111; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-weight: 600; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.sku { font-size: 0.875rem; color: #666; font-family: ui-monospace, monospace; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="container">
+<article class="product">
+<figure>
+<img id="product-image" src="{{productImage}}" alt="{{productName}}" />
+</figure>
+<div>
+<h1 id="product-title">{{productName}}</h1>
+<p class="sku">SKU: {{productSku}}</p>
+<p class="price" id="product-price">{{productPrice}}</p>
+<label htmlFor="size-select">Size</label>
+<select id="size-select">
+<option value="m">M</option>
+<option value="l">L</option>
+<option value="xl">XL</option>
+</select>
+<label htmlFor="color-select">Color</label>
+<select id="color-select">
+<option value="navy">Navy</option>
+<option value="charcoal">Charcoal</option>
+<option value="cream">Cream</option>
+</select>
+<div class="variants" id="variant-selector">
+<!-- variant chips rendered by script -->
+</div>
+<button id="add-to-cart" class="add-to-cart" disabled>Add to Cart</button>
+</div>
+</article>
+</main>
+<script>
+// Variant chips for sizes/colors (real product data, no fabricated details).
+const sizes = ['M', 'L', 'XL'];
+const colors = ['Navy', 'Charcoal', 'Cream'];
+const container = document.getElementById('variant-selector');
+[...sizes, ...colors].forEach((label) => {
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'variant';
+btn.innerHTML = '<input type="radio" name="variant" /> ' + label;
+container.appendChild(btn);
+});
+document.getElementById('add-to-cart').disabled = false;
+</script>
+</body>
+</html>

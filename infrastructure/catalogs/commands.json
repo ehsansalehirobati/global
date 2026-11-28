@@ -1,0 +1,38 @@
+{
+  "catalog": "commands",
+  "generated": "2026-11-26T04:22:00Z",
+  "global_commands": {
+    "source": "C:\\Users\\lenovop50\\.config\\kilo\\command",
+    "count": 15,
+    "commands": [
+      { "id": "audit-project", "file": "audit-project.md" },
+      { "id": "bootstrap-project", "file": "bootstrap-project.md" },
+      { "id": "deploy-check", "file": "deploy-check.md" },
+      { "id": "init-project", "file": "init-project.md" },
+      { "id": "mcp-health", "file": "mcp-health.md" },
+      { "id": "mission-status", "file": "mission-status.md" },
+      { "id": "project-context", "file": "project-context.md" },
+      { "id": "qa-full", "file": "qa-full.md" },
+      { "id": "recovery-resume", "file": "recovery-resume.md" },
+      { "id": "repo-discover", "file": "repo-discover.md" },
+      { "id": "web-accessibility-audit", "file": "web-accessibility-audit.md" },
+      { "id": "web-backup", "file": "web-backup.md" },
+      { "id": "web-deploy", "file": "web-deploy.md" },
+      { "id": "web-monitor", "file": "web-monitor.md" },
+      { "id": "web-performance-audit", "file": "web-performance-audit.md" }
+    ]
+  },
+  "infra_commands": {
+    "source": "C:\\Users\\lenovop50\\Documents\\GitHub\\global\\infrastructure\\commands",
+    "count": 7,
+    "commands": [
+      { "id": "audit-project", "file": "audit-project.md" },
+      { "id": "bootstrap-project", "file": "bootstrap-project.md" },
+      { "id": "init-project", "file": "init-project.md" },
+      { "id": "mcp-health", "file": "mcp-health.md" },
+      { "id": "project-context", "file": "project-context.md" },
+      { "id": "recovery-resume", "file": "recovery-resume.md" },
+      { "id": "repo-discover", "file": "repo-discover.md" }
+    ]
+  }
+}

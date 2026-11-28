@@ -1,0 +1,342 @@
+{
+  "version": "1.0.0",
+  "description": "Global Kilo dependency manifest for portable cross-platform bootstrap. Each entry defines tool name, purpose, OS support, version requirements, installation source/method, verification, and optional/mandatory status.",
+  "categories": {
+    "core-development": {
+      "description": "Portable source files and tooling available on all platforms",
+      "dependencies": [
+        {
+          "name": "git",
+          "purpose": "Version control",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "2.40.0",
+          "min_version": "2.30.0",
+          "source": "official",
+          "installation": {
+            "windows": "winget install Git.Git",
+            "linux": "apt-get update && apt-get install -y git",
+            "macos": "brew install git"
+          },
+          "verify_command": "git --version",
+          "optional": false,
+          "notes": "Required for all profiles"
+        },
+        {
+          "name": "node",
+          "purpose": "JavaScript runtime",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "20.x",
+          "min_version": "18.x",
+          "source": "official",
+          "installation": {
+            "windows": "winget install OpenJS.NodeJS.LTS",
+            "linux": "curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && apt-get install -y nodejs",
+            "macos": "brew install node@20"
+          },
+          "verify_command": "node --version",
+          "optional": false,
+          "notes": "Required for npm, Playwright, Kilo MCP servers"
+        },
+        {
+          "name": "npm",
+          "purpose": "Node package manager",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "10.x",
+          "min_version": "9.x",
+          "source": "bundled",
+          "installation": {
+            "windows": "bundled with node",
+            "linux": "bundled with node",
+            "macos": "bundled with node"
+          },
+          "verify_command": "npm --version",
+          "optional": false,
+          "notes": "Installed with Node.js"
+        },
+        {
+          "name": "python",
+          "purpose": "Python runtime",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "3.11+",
+          "min_version": "3.10",
+          "source": "official",
+          "installation": {
+            "windows": "winget install Python.Python.3.11",
+            "linux": "apt-get install -y python3 python3-venv python3-pip",
+            "macos": "brew install python@3.11"
+          },
+          "verify_command": "python --version",
+          "optional": true,
+          "notes": "Required for browser-automation profile and some MCP servers"
+        }
+      ]
+    },
+    "php-stack": {
+      "description": "PHP runtime and dependency manager",
+      "dependencies": [
+        {
+          "name": "php",
+          "purpose": "PHP runtime",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "8.3",
+          "min_version": "8.1",
+          "source": "official",
+          "installation": {
+            "windows": "Download from windows.php.net (manual)",
+            "linux": "apt-get install -y php8.3 php8.3-cli php8.3-mbstring php8.3-curl php8.3-gd php8.3-intl php8.3-mysql php8.3-zip php8.3-bcmath php8.3-xml php8.3-soap php8.3-sockets",
+            "macos": "brew install php@8.3"
+          },
+          "verify_command": "php --version",
+          "optional": true,
+          "notes": "Required for php-laravel and cpanel-deployment profiles. Windows requires manual setup."
+        },
+        {
+          "name": "composer",
+          "purpose": "PHP dependency manager",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "2.x",
+          "min_version": "2.0",
+          "source": "official",
+          "installation": {
+            "windows": "Download from getcomposer.org (manual)",
+            "linux": "curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer",
+            "macos": "brew install composer"
+          },
+          "verify_command": "composer --version",
+          "optional": true,
+          "notes": "Required for php-laravel and cpanel-deployment profiles"
+        }
+      ]
+    },
+    "containerization": {
+      "description": "Docker container runtime",
+      "dependencies": [
+        {
+          "name": "docker",
+          "purpose": "Container runtime",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "24.x",
+          "min_version": "20.x",
+          "source": "official",
+          "installation": {
+            "windows": "winget install Docker.DockerDesktop",
+            "linux": "curl -fsSL https://get.docker.com | sh",
+            "macos": "brew install --cask docker"
+          },
+          "verify_command": "docker --version",
+          "optional": true,
+          "notes": "Required for web-development and full-environment profiles. Docker Desktop on Windows/macOS includes Compose."
+        }
+      ]
+    },
+    "browser-automation": {
+      "description": "BrowserSkill CLI and Playwright",
+      "dependencies": [
+        {
+          "name": "bsk",
+          "purpose": "BrowserSkill CLI",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "0.5.0",
+          "min_version": "0.5.0",
+          "source": "official",
+          "installation": {
+            "windows": "Download from BrowserSkill releases (manual)",
+            "linux": "Download from BrowserSkill releases (manual)",
+            "macos": "Download from BrowserSkill releases (manual)"
+          },
+          "verify_command": "bsk --version",
+          "optional": true,
+          "notes": "Required for browser-automation and full-environment profiles. No package manager distribution yet."
+        },
+        {
+          "name": "playwright",
+          "purpose": "Browser automation",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "1.65.1",
+          "min_version": "1.40.0",
+          "source": "npm",
+          "installation": {
+            "windows": "npx playwright install",
+            "linux": "npx playwright install --with-deps",
+            "macos": "npx playwright install"
+          },
+          "verify_command": "npx playwright --version",
+          "optional": true,
+          "notes": "Requires npm. System dependencies on Linux installed via --with-deps"
+        }
+      ]
+    },
+    "deployment-tools": {
+      "description": "SSH/SFTP/cPanel deployment tooling",
+      "dependencies": [
+        {
+          "name": "ssh",
+          "purpose": "SSH client",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "OpenSSH 8.x+",
+          "min_version": "OpenSSH 7.x",
+          "source": "built-in",
+          "installation": {
+            "windows": "Windows 10/11 includes OpenSSH; enable via Settings > Apps > Optional Features",
+            "linux": "apt-get install -y openssh-client",
+            "macos": "Built-in"
+          },
+          "verify_command": "ssh -V",
+          "optional": true,
+          "notes": "Required for cpanel-deployment profile"
+        },
+        {
+          "name": "sftp",
+          "purpose": "SFTP client",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "OpenSSH 8.x+",
+          "min_version": "OpenSSH 7.x",
+          "source": "built-in",
+          "installation": {
+            "windows": "Included with OpenSSH",
+            "linux": "Included with openssh-client",
+            "macos": "Built-in"
+          },
+          "verify_command": "sftp -h 2>&1 | head -1",
+          "optional": true,
+          "notes": "Required for cpanel-deployment profile"
+        }
+      ]
+    },
+    "mcp-servers": {
+      "description": "Model Context Protocol servers (installed via npm/npx)",
+      "dependencies": [
+        {
+          "name": "@playwright/mcp",
+          "purpose": "Playwright MCP server",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "0.0.38",
+          "min_version": "0.0.30",
+          "source": "npm",
+          "installation": {
+            "windows": "npx -y @playwright/mcp@0.0.38",
+            "linux": "npx -y @playwright/mcp@0.0.38",
+            "macos": "npx -y @playwright/mcp@0.0.38"
+          },
+          "verify_command": "npx -y @playwright/mcp@0.0.38 --help",
+          "optional": true,
+          "notes": "Configured in kilo.jsonc MCP section"
+        },
+        {
+          "name": "openkatana",
+          "purpose": "OpenKatana video editing MCP",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "latest",
+          "min_version": "latest",
+          "source": "npm",
+          "installation": {
+            "windows": "npm install -g @openkatana/mcp",
+            "linux": "npm install -g @openkatana/mcp",
+            "macos": "npm install -g @openkatana/mcp"
+          },
+          "verify_command": "npx @openkatana/mcp --help",
+          "optional": true,
+          "notes": "Configured in kilo.jsonc MCP section. Requires local installation."
+        },
+        {
+          "name": "inssist",
+          "purpose": "Instagram automation MCP",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "latest",
+          "min_version": "latest",
+          "source": "npm",
+          "installation": {
+            "windows": "npm install -g @inssist/mcp",
+            "linux": "npm install -g @inssist/mcp",
+            "macos": "npm install -g @inssist/mcp"
+          },
+          "verify_command": "npx @inssist/mcp --help",
+          "optional": true,
+          "notes": "Configured in kilo.jsonc MCP section. Requires INSSIST extension."
+        },
+        {
+          "name": "computer-use",
+          "purpose": "Desktop automation MCP",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "latest",
+          "min_version": "latest",
+          "source": "npm",
+          "installation": {
+            "windows": "npm install -g @computer-use/mcp",
+            "linux": "npm install -g @computer-use/mcp",
+            "macos": "npm install -g @computer-use/mcp"
+          },
+          "verify_command": "npx @computer-use/mcp --help",
+          "optional": true,
+          "notes": "Configured in kilo.jsonc MCP section"
+        },
+        {
+          "name": "hostinger",
+          "purpose": "Hostinger deployment MCP",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "latest",
+          "min_version": "latest",
+          "source": "npm",
+          "installation": {
+            "windows": "npm install -g @hostinger/mcp",
+            "linux": "npm install -g @hostinger/mcp",
+            "macos": "npm install -g @hostinger/mcp"
+          },
+          "verify_command": "npx @hostinger/mcp --help",
+          "optional": true,
+          "notes": "Configured in kilo.jsonc MCP section"
+        }
+      ]
+    },
+    "optional-integrations": {
+      "description": "Optional integrations with known limitations",
+      "dependencies": [
+        {
+          "name": "vscode",
+          "purpose": "Code editor",
+          "os": ["windows", "linux", "macos"],
+          "required_version": "1.85+",
+          "min_version": "1.80",
+          "source": "official",
+          "installation": {
+            "windows": "winget install Microsoft.VisualStudioCode",
+            "linux": "apt-get install -y code",
+            "macos": "brew install --cask visual-studio-code"
+          },
+          "verify_command": "code --version",
+          "optional": true,
+          "notes": "Recommended for development but not required"
+        },
+        {
+          "name": "winget",
+          "purpose": "Windows package manager",
+          "os": ["windows"],
+          "required_version": "1.5+",
+          "min_version": "1.0",
+          "source": "built-in",
+          "installation": {
+            "windows": "Built into Windows 10 1709+/Windows 11"
+          },
+          "verify_command": "winget --version",
+          "optional": false,
+          "notes": "Windows-only; Linux/macOS use apt/brew"
+        },
+        {
+          "name": "brew",
+          "purpose": "macOS/Linux package manager",
+          "os": ["macos", "linux"],
+          "required_version": "4.x",
+          "min_version": "3.x",
+          "source": "official",
+          "installation": {
+            "macos": "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"",
+            "linux": "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
+          },
+          "verify_command": "brew --version",
+          "optional": false,
+          "notes": "macOS/Linux only; Windows uses winget"
+        }
+      ]
+    }
+  }
+}

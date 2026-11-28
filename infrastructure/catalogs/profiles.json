@@ -1,0 +1,21 @@
+{
+  "catalog": "profiles",
+  "generated": "2026-11-26T04:24:00Z",
+  "source": "C:\\Users\\lenovop50\\Documents\\GitHub\\global\\project-profiles",
+  "count": 13,
+  "profiles": [
+    { "id": "universal-web", "file": "universal-web.profile.json", "type": "fullstack", "classifiers": ["typescript", "react", "vite", "node", "shared-hosting"], "status": "CONFIGURED" },
+    { "id": "web-app", "file": "web-app.profile.json", "type": "frontend", "classifiers": ["typescript", "react", "vite"], "status": "CONFIGURED" },
+    { "id": "fullstack-admin", "file": "fullstack-admin.profile.json", "type": "fullstack", "classifiers": ["typescript", "react", "node", "admin"], "status": "CONFIGURED" },
+    { "id": "api-backend", "file": "api-backend.profile.json", "type": "backend", "classifiers": ["typescript", "node", "nestjs"], "status": "CONFIGURED" },
+    { "id": "ecommerce", "file": "ecommerce.profile.json", "type": "fullstack", "classifiers": ["typescript", "react", "node", "ecommerce"], "status": "CONFIGURED" },
+    { "id": "corporate-shared-hosting", "file": "corporate-shared-hosting.profile.json", "type": "fullstack", "classifiers": ["php", "laravel", "livewire", "shared-hosting", "cpanel"], "status": "CONFIGURED" },
+    { "id": "business-admin-custom", "file": "business-admin-custom.profile.json", "type": "fullstack", "classifiers": ["php", "laravel", "custom-admin", "rbac", "shared-hosting", "cpanel"], "status": "CONFIGURED" },
+    { "id": "nextjs-payload", "file": "nextjs-payload.profile.json", "type": "fullstack", "classifiers": ["node", "nextjs", "payload-cms", "react", "typescript", "vps", "node-passenger"], "status": "CONFIGURED" },
+    { "id": "php-symfony-shared", "file": "php-symfony-shared.profile.json", "type": "fullstack", "classifiers": ["php", "symfony", "shared-hosting", "cpanel"], "status": "CONFIGURED" },
+    { "id": "spa-static-hosting", "file": "spa-static-hosting.profile.json", "type": "frontend", "classifiers": ["react", "vite", "typescript", "static-hosting", "netlify", "vercel", "github-pages"], "status": "CONFIGURED" },
+    { "id": "python-django-shared", "file": "python-django-shared.profile.json", "type": "fullstack", "classifiers": ["python", "django", "shared-hosting", "cpanel"], "status": "CONFIGURED" },
+    { "id": "wordpress-managed", "file": "wordpress-managed.profile.json", "type": "cms", "classifiers": ["php", "wordpress", "managed-hosting", "cpanel"], "status": "CONFIGURED" },
+    { "id": "ecommerce-shared-hosting", "file": "ecommerce-shared-hosting.profile.json", "type": "fullstack", "classifiers": ["php", "laravel", "ecommerce", "shared-hosting", "cpanel", "iranian-payment"], "status": "CONFIGURED" }
+  ]
+}

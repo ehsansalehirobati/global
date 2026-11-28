@@ -1,0 +1,49 @@
+{
+  "profile": "php-symfony-shared",
+  "type": "fullstack",
+  "classifiers": ["php", "symfony", "shared-hosting", "cpanel"],
+  "infra": [
+    "kilo.jsonc",
+    "AGENTS.md",
+    "command/web-performance-audit",
+    "command/web-accessibility-audit",
+    "command/web-deploy",
+    "command/web-backup",
+    "command/web-monitor"
+  ],
+  "bootstrap": ["init-project", "audit-project", "bootstrap-project"],
+  "validation": [
+    { "scenario": "php-syntax", "check": "php -l all sources", "blocked": "PHP not available locally" },
+    { "scenario": "a11y", "check": "label htmlFor binding + focus states + skip link + aria-live" },
+    { "scenario": "deployment", "check": "cPanel deploy + .htaccess + HTTPS + health check" },
+    { "scenario": "persian-rtl", "check": "Vazirmatn font + dir=rtl + line-height >= 1.8 + Persian digits" }
+  ],
+  "frameworks": ["symfony", "twig"],
+  "language": "php",
+  "skills": [
+    "web-requirements-research",
+    "web-architecture-selection",
+    "github-repository-integration",
+    "frontend-design-engineering",
+    "admin-panel-engineering",
+    "backend-engineering",
+    "database-design",
+    "custom-authentication-and-rbac",
+    "php-security-engineering",
+    "web-security-auditing",
+    "web-seo-engineering",
+    "web-performance-engineering",
+    "web-accessibility-engineering",
+    "web-automated-testing",
+    "web-production-build",
+    "shared-hosting-deployment",
+    "cpanel-deployment-engineering",
+    "hosting-integration-engineering",
+    "website-monitoring-backup-recovery",
+    "deployment-rollback-and-recovery",
+    "production-readiness-audit",
+    "persian-rtl-web-engineering"
+  ],
+  "status": "CONFIGURED",
+  "updated": "2026-11-26T04:22:00Z"
+}
