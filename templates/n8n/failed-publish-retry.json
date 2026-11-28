@@ -1,0 +1,49 @@
+{
+  "name": "GLOBAL R7 - Failed Publish Retry",
+  "nodes": [
+    {
+      "parameters": { "content": "PLACEHOLDER TEMPLATE — NOT VALIDATED.\nOn publish error: classify transient vs permanent -> retry transient with exponential backoff -> dead-letter after max attempts -> alert.\nReuse the SAME idempotency key to prevent duplicate posts. Requires: publish engine API, queue, alerting." },
+      "id": "note-r7",
+      "name": "Read Me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-260, -180]
+    },
+    {
+      "parameters": {},
+      "id": "r7-errtrigger",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": { "amount": 30, "unit": "seconds" },
+      "id": "r7-wait",
+      "name": "Backoff Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [220, 0]
+    },
+    {
+      "parameters": { "url": "https://social.example.com/api/publish/retry", "method": "POST" },
+      "id": "r7-retry",
+      "name": "Retry Publish (configure)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0]
+    }
+  ],
+  "connections": {
+    "Error Trigger": { "main": [ [ { "node": "Backoff Wait", "type": "main", "index": 0 } ] ] },
+    "Backoff Wait": { "main": [ [ { "node": "Retry Publish (configure)", "type": "main", "index": 0 } ] ] }
+  },
+  "active": false,
+  "settings": {},
+  "meta": {
+    "template": "r7-failed-publish-retry",
+    "status": "NOT_VALIDATED",
+    "requires": ["publish engine API", "queue", "alerting"],
+    "policy": "Same idempotency key on retry; never duplicate."
+  }
+}

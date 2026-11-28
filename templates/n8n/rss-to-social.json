@@ -1,0 +1,49 @@
+{
+  "name": "GLOBAL R1 - RSS to Social",
+  "nodes": [
+    {
+      "parameters": { "content": "PLACEHOLDER TEMPLATE — NOT VALIDATED.\nSteps: RSS -> dedupe by GUID -> AI caption per platform -> create drafts -> REQUIRE APPROVAL -> publish approved.\nConfigure credentials in n8n; do not embed secrets. Requires: RSS URL, publishing engine API, approval queue." },
+      "id": "note-r1",
+      "name": "Read Me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-260, -180]
+    },
+    {
+      "parameters": { "rule": { "interval": [ { "field": "minutes", "minutesInterval": 30 } ] } },
+      "id": "r1-schedule",
+      "name": "Every 30 min",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": { "url": "https://example.com/feed.xml" },
+      "id": "r1-rss",
+      "name": "RSS Feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [220, 0]
+    },
+    {
+      "parameters": { "mode": "passThrough" },
+      "id": "r1-dedupe",
+      "name": "Dedupe (configure store)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [440, 0]
+    }
+  ],
+  "connections": {
+    "Every 30 min": { "main": [ [ { "node": "RSS Feed", "type": "main", "index": 0 } ] ] },
+    "RSS Feed": { "main": [ [ { "node": "Dedupe (configure store)", "type": "main", "index": 0 } ] ] }
+  },
+  "active": false,
+  "settings": {},
+  "meta": {
+    "template": "r1-rss-to-social",
+    "status": "NOT_VALIDATED",
+    "requires": ["RSS URL", "publishing engine API", "approval queue", "per-platform account tokens"],
+    "policy": "Public posts require human approval by default."
+  }
+}

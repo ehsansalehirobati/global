@@ -1,0 +1,37 @@
+{
+  "_note": "OPTIONAL social MCP entry. NOT enabled by the installer and NOT part of kilo.jsonc by default. Enable only after a social MCP service is actually running; shipping a disabled entry avoids starting a non-existent server. Merge the 'mcp.social' object into your kilo.jsonc manually once the service exists.",
+  "mcp": {
+    "social": {
+      "type": "local",
+      "command": [
+        "node",
+        "{{KILO_CONFIG_DIR_FWD}}/mcp-servers/social/dist/mcp.js"
+      ],
+      "enabled": false,
+      "_requires": [
+        "A running GLOBAL social service exposing MCP tools",
+        "Provider credentials + app approvals (Meta/TikTok/LinkedIn/X/WhatsApp/etc.)",
+        "Public HTTPS webhook base URL for inbound events"
+      ],
+      "_tools_planned": [
+        "list_accounts",
+        "get_capabilities",
+        "create_draft",
+        "edit_draft",
+        "generate_content",
+        "upload_media",
+        "schedule_post",
+        "publish_approved_post",
+        "cancel_scheduled_post",
+        "get_publish_status",
+        "get_analytics",
+        "list_conversations",
+        "draft_reply",
+        "send_authorized_reply",
+        "manage_calendar",
+        "trigger_workflow"
+      ],
+      "_status": "NOT_IMPLEMENTED"
+    }
+  }
+}

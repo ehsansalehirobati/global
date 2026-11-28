@@ -1,0 +1,49 @@
+{
+  "name": "GLOBAL R2 - Telegram Lead Capture",
+  "nodes": [
+    {
+      "parameters": { "content": "PLACEHOLDER TEMPLATE — NOT VALIDATED.\nVerify Telegram secret_token -> parse /start <campaign> -> upsert contact + lead source -> notify CRM.\nRequires: Telegram bot token, public HTTPS webhook, CRM API. No mass DM." },
+      "id": "note-r2",
+      "name": "Read Me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-260, -180]
+    },
+    {
+      "parameters": { "httpMethod": "POST", "path": "telegram-lead", "responseMode": "onReceived" },
+      "id": "r2-webhook",
+      "name": "Telegram Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": { "mode": "passThrough" },
+      "id": "r2-verify",
+      "name": "Verify + Parse (configure)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [220, 0]
+    },
+    {
+      "parameters": { "url": "https://crm.example.com/api/leads", "method": "POST" },
+      "id": "r2-crm",
+      "name": "CRM Upsert (configure)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0]
+    }
+  ],
+  "connections": {
+    "Telegram Webhook": { "main": [ [ { "node": "Verify + Parse (configure)", "type": "main", "index": 0 } ] ] },
+    "Verify + Parse (configure)": { "main": [ [ { "node": "CRM Upsert (configure)", "type": "main", "index": 0 } ] ] }
+  },
+  "active": false,
+  "settings": {},
+  "meta": {
+    "template": "r2-telegram-lead-capture",
+    "status": "NOT_VALIDATED",
+    "requires": ["Telegram bot token", "public HTTPS webhook", "CRM API"],
+    "policy": "Consent noted; no unsolicited mass messaging."
+  }
+}
